@@ -1,0 +1,14 @@
+{
+  "name": "conversion-measurement-inbound-lead-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event-quality checks for the SM Systems enquiry, analytics, CRM and lead-routing path.",
+  "type": "module",
+  "scripts": {
+    "qa": "node qa/event-qa.mjs --fixture success --out qa-output/success.json",
+    "qa:duplicate": "node qa/event-qa.mjs --fixture duplicate --out qa-output/duplicate.json"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
