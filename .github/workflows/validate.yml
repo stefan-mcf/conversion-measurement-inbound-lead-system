@@ -26,4 +26,3 @@ jobs:
             echo "Duplicate fixture unexpectedly passed"
             exit 1
           fi
-
