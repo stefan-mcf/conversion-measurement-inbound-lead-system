@@ -8,9 +8,16 @@ The implementation uses one submission identifier across analytics and lead oper
 
 **My contribution:** System design, implementation, CRM, automation and measurement QA.
 
-![Duplicate event failure beside the repaired exactly-once result](assets/event-qa-repair.png)
+## One enquiry was counted twice
 
-*Retained project view. The [evidence index](docs/evidence.md) contains the full published sequence and its historical context.*
+The form looked correct to the visitor, but one successful callback emitted two `generate_lead` events. Browser QA isolated the two listeners. Removing the duplicate listener restored one conversion per callback.
+
+| Local reproduction | Conversion events | Result |
+| --- | ---: | --- |
+| [Duplicate fixture](qa/fixtures/duplicate.html) | 2 | Deliberate regression failure |
+| [Repaired fixture](qa/fixtures/success.html) | 1 | Pass |
+
+The [validation commands](#validation) generate reports under `qa-output/`. The [retained QA comparison](assets/event-qa-repair.png) shows the original repair evidence.
 
 ## How it works
 
@@ -53,12 +60,6 @@ The included Playwright harness checks:
 - email and phone patterns in analytics requests;
 - fixture and live-site profiles;
 - JSON, Markdown and HTML reporting.
-
-### Duplicate-event repair
-
-The first end-to-end browser run recorded two `generate_lead` events after one successful submission. The customer-facing page looked correct, so the fault would not have been visible through ordinary form testing.
-
-The harness isolated two listeners emitting the same conversion. After the second path was removed, the same scenario passed with one delivery and no personal-data findings. The duplicate fixture remains in this repository as a regression case.
 
 ### Operating controls
 
